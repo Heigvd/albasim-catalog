@@ -14,6 +14,6 @@ spec:
   resources:
     requests:
       storage: {{ .Values.db.size | quote }}
-  storageClassName: switch-cloud-performance-retain
+  storageClassName: {{ .Values.storageClass }}
 {{ end }}
 

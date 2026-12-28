@@ -1,3 +1,10 @@
+# Storage class of the Postgres and Mongo volumes, specific to the cloud provider
+storageClass: switch-cloud-performance-retain
+# Label key marking the nodes to run on, with the value "true". Defaults to the release name.
+nodeLabel: ""
+# Address pattern of the cluster's pods, used by Hazelcast to find its network interface.
+# Payara does not start if it doesn't match, so check it with `kubectl get pods -A -o wide`.
+podNetwork: "172.25.*.*"
 otel:
   enabled: false
   endpoint: ""
@@ -84,4 +91,7 @@ backup:
     rclone_type:
     rclone_provider:
     rclone_endpoint:
+    # Set to "0" if the provider refuses presigned uploads (403), which the rclone 1.53 of the
+    # backup image uses for files under 100 kB. Not needed with a recent rclone.
+    rclone_streaming_upload_cutoff: ""
     backup_encryption_password:

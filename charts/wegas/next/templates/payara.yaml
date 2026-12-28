@@ -44,7 +44,7 @@ spec:
             - weight: 10
               preference:
                 matchExpressions:
-                  - key: {{ template "wegas.fullname" . }}
+                  - key: {{ include "wegas.nodeLabel" . }}
                     operator: In
                     values:
                       - "true"
@@ -90,7 +90,7 @@ spec:
               cpu: {{ .Values.wegas.cpuLimit }}
           env:
             - name: INTERFACES
-              value: "172.25.*.*"
+              value: {{ .Values.podNetwork | quote }}
             - name: CLUSTER_MODE
               value: dns:{{ template "wegas.fullname" . }}-internal:6900
             - name: SSL_PORT

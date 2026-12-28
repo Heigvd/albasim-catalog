@@ -41,3 +41,10 @@ Name of the Secret holding the backup S3 credentials.
 {{- define "wegas.backupSecretName" -}}
 {{- .Values.backup.existingSecret | default (printf "%s-backup-secret" (include "wegas.fullname" .)) -}}
 {{- end -}}
+
+{{/*
+Label key marking the nodes this release runs on (its value must be "true").
+*/}}
+{{- define "wegas.nodeLabel" -}}
+{{- .Values.nodeLabel | default (include "wegas.fullname" .) -}}
+{{- end -}}
