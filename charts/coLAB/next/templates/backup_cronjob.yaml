@@ -57,6 +57,10 @@ spec:
                     key: rclone_endpoint
               - name: RCLONE_CONFIG_BACKUP_ACL
                 value: private
+              {{- with .Values.backup.s3.rclone_streaming_upload_cutoff }}
+              - name: RCLONE_STREAMING_UPLOAD_CUTOFF
+                value: {{ . | quote }}
+              {{- end }}
               - name: PGHOST
                 value: {{ template "colab.fullname" . }}-psql
               - name: PGPORT

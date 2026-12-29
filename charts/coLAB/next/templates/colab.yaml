@@ -187,7 +187,7 @@ spec:
             # Server Config
             #**************************************************************
             - name: INTERFACES
-              value: 172.25.*.*
+              value: {{ .Values.podNetwork | quote }}
             - name: CLUSTER_MODE
               value: dns:{{ template "colab.fullname" . }}-internal-service:6900
             - name: CLUSTER_NAME

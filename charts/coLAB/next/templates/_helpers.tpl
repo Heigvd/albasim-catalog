@@ -41,3 +41,10 @@ Name of the Secret holding the backup S3 credentials.
 {{- define "colab.backupSecretName" -}}
 {{- .Values.backup.existingSecret | default (printf "%s-backup-secret" (include "colab.fullname" .)) -}}
 {{- end -}}
+
+{{/*
+Label key marking the nodes this release runs on (its value must be "true").
+*/}}
+{{- define "colab.nodeLabel" -}}
+{{- .Values.nodeLabel | default (include "colab.fullname" .) -}}
+{{- end -}}

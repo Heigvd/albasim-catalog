@@ -14,7 +14,7 @@ spec:
   resources:
     requests:
       storage: {{ .Values.db.size | quote }}
-  storageClassName: switch-cloud-performance-retain
+  storageClassName: {{ .Values.storageClass }}
 ---
 {{ end }}
 apiVersion: apps/v1
@@ -48,7 +48,7 @@ spec:
           requiredDuringSchedulingIgnoredDuringExecution:
             nodeSelectorTerms:
             - matchExpressions:
-              - key: {{ template "colab.fullname" . }}
+              - key: {{ include "colab.nodeLabel" . }}
                 operator: In
                 values:
                 - "true"

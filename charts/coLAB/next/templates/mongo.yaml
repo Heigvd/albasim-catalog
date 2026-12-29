@@ -14,7 +14,7 @@ spec:
   resources:
     requests:
       storage: {{ .Values.mongo.size | quote }}
-  storageClassName: switch-cloud-performance-retain
+  storageClassName: {{ .Values.storageClass }}
 ---
 {{- end }}
 apiVersion: v1
